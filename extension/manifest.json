@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Scholarship Form Agent (practice forms only)",
+  "version": "0.1.0",
+  "description": "Fills local practice forms from your reviewed profile. Never submits without your approval.",
+  "permissions": ["sidePanel"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open form agent" },
+  "side_panel": { "default_path": "panel.html" },
+  "content_scripts": [
+    { "matches": ["http://localhost/*", "http://127.0.0.1/*"], "js": ["engine.js", "content.js"], "run_at": "document_idle" }
+  ]
+}

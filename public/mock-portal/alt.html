@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'" />
+  <title>Practice Scholarship Portal (FAKE)</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <header><b>Practice Scholarship Portal</b></header>
+  <div class="fake">FAKE TEST SYSTEM — not a government website. Nothing you enter is sent anywhere.</div>
+  <form id="app">
+    <fieldset>
+      <legend>Quick scholarship form</legend>
+      <div class="row"><label for="q1">Name as printed on your ID</label><input id="q1" name="q1" type="text"  required /></div>
+      <div class="row"><label for="q2">Born on</label><input id="q2" name="q2" type="text" placeholder="DD/MM/YYYY"  required /></div>
+      <div class="row"><label for="q3">How much does your family earn in a year? (₹)</label><input id="q3" name="q3" type="text"  required /></div>
+      <div class="row"><label for="q4">Where can we call you?</label><input id="q4" name="q4" type="text" maxlength="10"  required /></div>
+      <div class="row"><label for="q5">Institute where you currently study</label><input id="q5" name="q5" type="text"  required /></div>
+      <div class="row"><label for="q6">Postal Code</label><input id="q6" name="q6" type="text"  required /></div>
+      <div class="row"><label for="q7">One Time Password (OTP)</label><input id="q7" name="q7" type="text"  /></div>
+      <div class="row"><label><input type="checkbox" name="agree" required /> I agree to the terms and declare this is correct.</label></div>
+      <div class="nav"><span></span><button type="submit">Submit</button></div>
+    </fieldset>
+  </form>
+  <div class="done" id="done" hidden><h2>Practice application submitted</h2><p>This was a test. No data left your browser.</p></div>
+  <script src="portal.js"></script>
+</body>
+</html>

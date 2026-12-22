@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'" />
+  <title>Practice Scholarship Portal (FAKE)</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <header><b>Practice Scholarship Portal</b></header>
+  <div class="fake">FAKE TEST SYSTEM — not a government website. Nothing you enter is sent anywhere.</div>
+  <form id="app" novalidate>
+    <fieldset>
+      <legend>Personal details (1/5)</legend>
+      <div class="row"><label for="applicantName">Applicant Full Name</label><input id="applicantName" name="applicantName" type="text"  required /></div>
+      <div class="row"><label for="birthDate">Date of Birth</label><input id="birthDate" name="birthDate" type="date"  required /></div>
+      <div class="row radios" role="radiogroup" aria-label="Gender"><span>Gender</span><label><input type="radio" name="gender" value="M" required /> Male</label><label><input type="radio" name="gender" value="F" /> Female</label><label><input type="radio" name="gender" value="T" /> Transgender</label></div>
+      <div class="row"><label for="uid">Aadhaar Number</label><input id="uid" name="uid" type="text" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" title="12 digits"  required /></div>
+      <div class="row"><label for="mobileNo">Mobile Number</label><input id="mobileNo" name="mobileNo" type="text" maxlength="10" pattern="[6-9][0-9]{9}" title="10 digit mobile number"  required /></div>
+      <div class="row"><label for="emailId">Email ID</label><input id="emailId" name="emailId" type="email"  required /></div>
+      <div class="nav"><span></span><button type="button" class="next">Save &amp; Next</button></div>
+    </fieldset>
+    <fieldset hidden>
+      <legend>Address (2/5)</legend>
+      <div class="row"><label for="addr1">Permanent Address</label><input id="addr1" name="addr1" type="text"  required /></div>
+      <div class="row"><label for="villageName">Village / City</label><input id="villageName" name="villageName" type="text"  required /></div>
+      <div class="row"><label for="stateSel">State</label><select id="stateSel" name="stateSel" required><option value="">-- Select --</option><option value="v0">Maharashtra</option><option value="v1">Other</option></select></div>
+      <div class="row"><label for="districtSel">District</label><select id="districtSel" name="districtSel" required><option value="">-- Select --</option><option value="v0">Pune</option><option value="v1">Nashik</option><option value="v2">Nagpur</option></select></div>
+      <div class="row"><label for="talukaSel">Taluka</label><select id="talukaSel" name="talukaSel" required disabled><option value="">-- Select district first --</option></select></div>
+      <div class="row"><label for="pin">PIN Code</label><input id="pin" name="pin" type="text" maxlength="6" pattern="[0-9]{6}" title="6 digits"  required /></div>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="next">Save &amp; Next</button></div>
+    </fieldset>
+    <fieldset hidden>
+      <legend>Family, income and category (3/5)</legend>
+      <div class="row"><label for="fname">Father's Name</label><input id="fname" name="fname" type="text"  required /></div>
+      <div class="row"><label for="mname">Mother's Name</label><input id="mname" name="mname" type="text"  required /></div>
+      <div class="row"><label for="income">Annual Family Income (Rs.)</label><input id="income" name="income" type="number" min="0"  required /></div>
+      <div class="row"><label for="incomeCertNo">Income Certificate Number</label><input id="incomeCertNo" name="incomeCertNo" type="text"  required /></div>
+      <div class="row"><label for="categorySel">Caste Category</label><select id="categorySel" name="categorySel" required><option value="">-- Select --</option><option value="v0">Open</option><option value="v1">SC</option><option value="v2">ST</option><option value="v3">OBC</option><option value="v4">VJNT</option><option value="v5">SBC</option><option value="v6">EWS</option><option value="v7">SEBC</option></select></div>
+      <div class="row"><label for="casteName">Caste</label><input id="casteName" name="casteName" type="text"  required /></div>
+      <div class="row"><label for="casteCertNo">Caste Certificate Number</label><input id="casteCertNo" name="casteCertNo" type="text"  /></div>
+      <div class="row"><label for="domCertNo">Domicile Certificate Number</label><input id="domCertNo" name="domCertNo" type="text"  required /></div>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="next">Save &amp; Next</button></div>
+    </fieldset>
+    <fieldset hidden>
+      <legend>Education (4/5)</legend>
+      <div class="row"><label for="college">College Name</label><input id="college" name="college" type="text"  required /></div>
+      <div class="row"><label for="course">Course Name</label><input id="course" name="course" type="text"  required /></div>
+      <div class="row"><label for="yearSel">Current Year</label><select id="yearSel" name="yearSel" required><option value="">-- Select --</option><option value="v0">1st Year</option><option value="v1">2nd Year</option><option value="v2">3rd Year</option><option value="v3">4th Year</option></select></div>
+      <div class="row"><label for="admYear">Admission Year</label><input id="admYear" name="admYear" type="text" pattern="20[0-9]{2}"  required /></div>
+      <div class="row"><label for="prn">Enrollment No</label><input id="prn" name="prn" type="text"  required /></div>
+      <div class="row"><label for="hscBoard">HSC Board</label><select id="hscBoard" name="hscBoard" required><option value="">-- Select --</option><option value="v0">Maharashtra State Board</option><option value="v1">CBSE</option><option value="v2">ICSE</option><option value="v3">Other</option></select></div>
+      <div class="row"><label for="hscYear">HSC Passing Year</label><input id="hscYear" name="hscYear" type="text"  required /></div>
+      <div class="row"><label for="hscPct">HSC Percentage</label><input id="hscPct" name="hscPct" type="number" min="0" max="100" step="0.01"  required /></div>
+      <div class="row"><label for="sscBoard">SSC Board</label><select id="sscBoard" name="sscBoard" required><option value="">-- Select --</option><option value="v0">Maharashtra State Board</option><option value="v1">CBSE</option><option value="v2">ICSE</option><option value="v3">Other</option></select></div>
+      <div class="row"><label for="sscYear">SSC Passing Year</label><input id="sscYear" name="sscYear" type="text"  required /></div>
+      <div class="row"><label for="sscPct">SSC Percentage</label><input id="sscPct" name="sscPct" type="number" min="0" max="100" step="0.01"  required /></div>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="next">Save &amp; Next</button></div>
+    </fieldset>
+    <fieldset hidden>
+      <legend>Declaration (5/5)</legend>
+      <div class="row"><label><input type="checkbox" name="declaration" required /> I hereby declare that the information given above is true.</label></div>
+      <div class="nav"><button type="button" class="back">Back</button><button type="submit">Submit Application</button></div>
+    </fieldset>
+  </form>
+  <div class="done" id="done" hidden><h2>Practice application submitted</h2><p>This was a test. No data left your browser.</p></div>
+  <script src="portal.js"></script>
+</body>
+</html>
