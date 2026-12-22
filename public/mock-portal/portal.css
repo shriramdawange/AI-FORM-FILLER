@@ -1,0 +1,14 @@
+body { font: 14px/1.4 system-ui, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+header { background: #5b21b6; color: #fff; padding: 12px 20px; }
+header b { font-size: 17px; }
+.fake { background: #fef08a; color: #713f12; padding: 6px 20px; font-weight: 600; }
+form, .done { max-width: 620px; margin: 16px auto; background: #fff; padding: 20px; border-radius: 10px; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-size: 16px; font-weight: 700; margin-bottom: 12px; padding: 0; }
+.row { margin-bottom: 11px; }
+.row > label, .row > span { display: block; font-weight: 600; margin-bottom: 3px; }
+input:not([type=radio]):not([type=checkbox]), select, textarea { width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #94a3b8; border-radius: 5px; font: inherit; }
+.radios label { margin-right: 14px; }
+.nav { display: flex; justify-content: space-between; margin-top: 16px; }
+button { padding: 8px 18px; border-radius: 6px; border: 1px solid #5b21b6; background: #5b21b6; color: #fff; cursor: pointer; }
+button.back { background: #fff; color: #5b21b6; }

@@ -1,0 +1,8 @@
+# PaddleOCR PP-OCR models, run through ONNX Runtime (models ship inside the wheel, fully offline)
+rapidocr-onnxruntime==1.4.4
+pypdfium2
+fastapi
+uvicorn
+python-multipart
+pillow
+numpy
