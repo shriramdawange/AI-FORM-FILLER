@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>Founder OS — Your Chief of Staff</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">F</div>
+    <div>
+      <div class="brand-name">Founder OS</div>
+      <div class="brand-sub" id="modelLine">connecting…</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="seedBtn" type="button">Load demo data</button>
+    <button class="btn primary" id="planBtn" type="button">Plan my day</button>
+  </div>
+</header>
+
+<main class="layout">
+  <nav class="sidenav" id="sideNav">
+    <button data-view="home" class="active">Command Center</button>
+    <button data-view="assistant">AI Assistant</button>
+    <button data-view="tasks">Tasks <span class="badge" id="taskBadge"></span></button>
+    <button data-view="goals">Goals &amp; Projects</button>
+    <button data-view="memory">My Memory</button>
+    <button data-view="learning">Learning Hub</button>
+    <button data-view="reports">Weekly Reports</button>
+  </nav>
+
+  <section class="content">
+    <!-- Command Center -->
+    <div class="view active" id="view-home">
+      <div class="hero">
+        <div>
+          <h1 id="greeting">Good day, Founder.</h1>
+          <p id="dateLine"></p>
+        </div>
+        <div class="focus-ring" id="focusRing"><span id="focusScore">–</span><small>focus today</small></div>
+      </div>
+      <div class="stats" id="statsRow"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Today's plan</h2>
+          <div id="todayPlan"><p class="muted">No plan yet. Tap “Plan my day” and I’ll build a realistic schedule from your deadlines.</p></div>
+        </div>
+        <div class="card">
+          <h2>Needs attention</h2>
+          <div id="attention"><p class="muted">Nothing overdue. Clean.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Top priorities</h2>
+        <div id="topTasks"></div>
+      </div>
+    </div>
+
+    <!-- Assistant -->
+    <div class="view" id="view-assistant">
+      <h1>AI Assistant</h1>
+      <p class="muted">I act, not just answer. Try: quick commands below — or type your own.</p>
+      <div class="chips" id="chipRow">
+        <button type="button">Plan my day</button>
+        <button type="button">What is pending?</button>
+        <button type="button">Weekly review</button>
+        <button type="button">Add task: Finish BFO billing module, high priority, due tomorrow</button>
+        <button type="button">I studied LangGraph for 45 minutes</button>
+        <button type="button">Remember: I decided billing comes before feature X</button>
+      </div>
+      <div class="chat" id="chatBox"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" autocomplete="off" placeholder='e.g. Add task: call client, due Friday · Complete the billing task'>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- Tasks -->
+    <div class="view" id="view-tasks">
+      <h1>Tasks</h1>
+      <form class="inline-form" id="taskForm">
+        <input id="taskTitle" placeholder="New task title" required>
+        <select id="taskPriority"><option>high</option><option selected>medium</option><option>low</option></select>
+        <input id="taskDue" type="date">
+        <input id="taskMins" type="number" min="5" step="5" value="45" title="Estimate minutes" style="width:84px">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <div class="card"><div id="taskList"></div></div>
+    </div>
+
+    <!-- Goals & projects -->
+    <div class="view" id="view-goals">
+      <h1>Goals &amp; Projects</h1>
+      <div class="grid2">
+        <div class="card">
+          <h2>Goals</h2>
+          <form class="inline-form" id="goalForm">
+            <input id="goalTitle" placeholder="Goal title" required>
+            <input id="goalWhy" placeholder="Why it matters">
+            <button class="btn primary" type="submit">Add goal</button>
+          </form>
+          <div id="goalList"></div>
+        </div>
+        <div class="card">
+          <h2>Projects</h2>
+          <form class="inline-form" id="projectForm">
+            <input id="projectName" placeholder="Project name" required>
+            <button class="btn primary" type="submit">Add project</button>
+          </form>
+          <div id="projectList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Memory -->
+    <div class="view" id="view-memory">
+      <h1>My Memory</h1>
+      <p class="muted">Everything your assistant knows about you. Search it semantically — or by exact words.</p>
+      <form class="inline-form" id="memoryForm">
+        <input id="memoryText" placeholder="Remember this… (decision, preference, fact about you)" required>
+        <select id="memoryCat">
+          <option value="">auto category</option><option>personal</option><option>business</option>
+          <option>learning</option><option>preference</option><option>decision</option>
+        </select>
+        <button class="btn primary" type="submit">Remember</button>
+      </form>
+      <div class="inline-form">
+        <input id="memorySearch" placeholder="Search memory… e.g. billing decision">
+        <button class="btn" id="memorySearchBtn" type="button">Search</button>
+      </div>
+      <div id="memoryResults"></div>
+      <div class="card"><h2>Stored memories</h2><div id="memoryList"></div></div>
+    </div>
+
+    <!-- Learning -->
+    <div class="view" id="view-learning">
+      <h1>Learning Hub</h1>
+      <div class="stats" id="learningStats"></div>
+      <form class="inline-form" id="learningForm">
+        <input id="learnTopic" placeholder="Topic studied" required>
+        <input id="learnMins" type="number" min="1" value="45" style="width:90px" title="Minutes">
+        <button class="btn primary" type="submit">Log session</button>
+      </form>
+      <div class="card"><div id="learningList"></div></div>
+    </div>
+
+    <!-- Reports -->
+    <div class="view" id="view-reports">
+      <h1>Weekly Reports</h1>
+      <p class="muted">What moved, what slipped, what to do next — from your real data.</p>
+      <button class="btn primary" id="reportBtn" type="button">Generate weekly review</button>
+      <div class="card" style="margin-top:14px"><div id="reportOut"><p class="muted">No report generated yet.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottomnav" id="bottomNav">
+  <button data-view="home" class="active">Home</button>
+  <button data-view="assistant">Assistant</button>
+  <button data-view="tasks">Tasks</button>
+  <button data-view="goals">Goals</button>
+  <button data-view="memory">Memory</button>
+</nav>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
