@@ -235,13 +235,32 @@ class Agent:
         self.store.put("projects", proj)
         return f"Project created: \"{name}\".", {"project": proj}
 
+    def busy_blocks_for(self, day: date) -> list[dict]:
+        """Calendar events overlapping `day`, as HH:MM busy blocks for the scheduler."""
+        out = []
+        for ev in self.store.all("calendar"):
+            try:
+                start = datetime.fromisoformat(str(ev.get("starts_at", "")))
+                end = datetime.fromisoformat(str(ev.get("ends_at", "")))
+            except ValueError:
+                continue
+            day_start = datetime.combine(day, datetime.min.time()).replace(tzinfo=start.tzinfo)
+            day_end = day_start + timedelta(days=1)
+            if end <= day_start or start >= day_end:
+                continue
+            s = max(start, day_start)
+            e = min(end, day_end)
+            out.append({"title": str(ev.get("title", "Calendar event")),
+                        "start": s.strftime("%H:%M"), "end": e.strftime("%H:%M")})
+        return sorted(out, key=lambda b: b["start"])
+
     def tool_plan_day(self, for_date: date | None = None) -> tuple[str, dict]:
         for_date = for_date or date.today()
         prefs = (self.profile().get("preferences") or {})
-        today_str = date.today().isoformat()
         learning_done = any(str(l.get("created_at", ""))[:10] == for_date.isoformat()
                             for l in self.store.all("learning"))
-        plan = build_plan(self.store.all("tasks"), for_date, prefs, learning_done)
+        plan = build_plan(self.store.all("tasks"), for_date, prefs, learning_done,
+                          busy=self.busy_blocks_for(for_date))
         existing = next((p for p in self.store.all("plans")
                          if str(p.get("plan_date", ""))[:10] == for_date.isoformat()), None)
         record = {"id": (existing or {}).get("id", new_id()), "plan_date": for_date.isoformat(),
@@ -253,7 +272,6 @@ class Agent:
             lines.append(f"  {b['start']}-{b['end']}  {b['title']}")
         if plan["overflow"]:
             lines.append("Doesn't fit today (move or drop): " + "; ".join(plan["overflow"]))
-        _ = today_str
         return "\n".join(lines), {"plan": record}
 
     def tool_record_learning(self, topic: str, minutes: int) -> tuple[str, dict]:

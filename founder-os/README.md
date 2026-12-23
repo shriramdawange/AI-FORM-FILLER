@@ -237,9 +237,27 @@ or Supabase keys (it degrades gracefully, then upgrades when you add them):
 - ✅ **Mobile-responsive web app** — Command Center, Assistant, Tasks,
   Goals/Projects, Memory, Learning, Reports; demo-data seeding included
 - ✅ **Supabase schema migration** — full `fos_*` schema, pgvector index,
-  `hybrid_search` RPC (RRF), RLS locked down
-- ⬜ Phase 5: Google Calendar/Gmail, Telegram/push notifications
-- ⬜ Phase 6: full proactive autonomy (stall detection cadence, auto re-plan)
+  `hybrid_search` RPC (RRF), RLS locked down. **Applied live** to the
+  `ai-form-filler` project (14 tables + calendar events table)
+- ✅ **Production hardening** — optional API-key auth (`FOUNDER_API_KEY`),
+  chat rate-limiting, security headers, request-id JSON logging, CORS
+  allowlist, `/api/health` deep status
+- ✅ **Notifications** — Telegram Bot API + generic webhook
+  (`TELEGRAM_*`, `NOTIFY_WEBHOOK_URL`); test-send from Settings
+- ✅ **Calendar-aware planning** — import .ics (Google/Apple/Outlook export)
+  or sync a feed URL; the scheduler never places work over busy blocks and
+  splits long tasks into 50-minute pomodoros
+- ✅ **Automations worker** — background thread runs morning plan, overdue
+  scan, weekly review, reminder firing and throttled follow-ups; manageable
+  in the Automations tab; also drivable by external cron (`/api/worker/tick`)
+- ✅ **Backup & portability** — DB file backup download, full JSON
+  export/import (SQLite ⇄ Supabase), `scripts/backup.py` for scheduled backups
+- ✅ **PWA mobile app** — installable, offline app-shell, bottom navigation
+- ✅ **Deployment kit** — `Dockerfile`, `docker-compose.yml` (backend +
+  Ollama + optional Caddy HTTPS), CI workflow, [`DEPLOYMENT.md`](DEPLOYMENT.md)
+- ✅ **19 automated tests** passing (CI on GitHub Actions)
+- ⬜ Native Google Calendar/Gmail OAuth (ICS import/sync covers calendars today)
+- ⬜ Multi-user accounts (single-user by design; API-key protects the one user)
 
 ### Run it
 
@@ -256,8 +274,20 @@ cp ../.env.example ../.env                            # optional: Supabase + clo
 python main.py                                        # http://localhost:8000
 
 # 2. Or with Supabase: put SUPABASE_URL + SUPABASE_SECRET_KEY in founder-os/.env
-#    and apply supabase/migrations/0001_founder_os.sql in the SQL editor.
+#    and apply supabase/migrations/*.sql in the SQL editor.
+
+# Docker (backend + Ollama + optional HTTPS) -- see DEPLOYMENT.md
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen3:4b
+docker compose exec ollama ollama pull bge-m3
 ```
+
+**Production:** set `FOUNDER_API_KEY` in `.env` (any value you invent, 32+ chars),
+then paste it in the app under **Settings → Access key**. Add
+`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` (or `NOTIFY_WEBHOOK_URL`) for push
+notifications, and `CALENDAR_ICS_URL` to sync a Google Calendar feed.
+Full guide: [`DEPLOYMENT.md`](DEPLOYMENT.md) — topologies, security checklist,
+backups, updates, troubleshooting.
 
 No Ollama? The app still runs: rule-based agent + local embeddings.
 No Supabase key? Data lives in a local SQLite file. Add keys when ready —

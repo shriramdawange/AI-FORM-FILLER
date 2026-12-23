@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Founder OS — your personal Chief of Staff. Plans your day, tracks goals, projects, learning and memory.">
 <title>Founder OS — Your Chief of Staff</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon.svg">
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
@@ -28,9 +32,12 @@
     <button data-view="assistant">AI Assistant</button>
     <button data-view="tasks">Tasks <span class="badge" id="taskBadge"></span></button>
     <button data-view="goals">Goals &amp; Projects</button>
+    <button data-view="calendar">Calendar</button>
     <button data-view="memory">My Memory</button>
     <button data-view="learning">Learning Hub</button>
     <button data-view="reports">Weekly Reports</button>
+    <button data-view="automations">Automations</button>
+    <button data-view="settings">Settings</button>
   </nav>
 
   <section class="content">
@@ -116,6 +123,24 @@
       </div>
     </div>
 
+    <!-- Calendar -->
+    <div class="view" id="view-calendar">
+      <h1>Calendar</h1>
+      <p class="muted">Your planner never schedules over these. Import an .ics export (Google Calendar → Settings → Export) or sync a feed URL configured on the server.</p>
+      <div class="card"><h2>Next 7 days</h2><div id="calendarList"><p class="muted">No events imported yet.</p></div></div>
+      <div class="card">
+        <h2>Import .ics</h2>
+        <form id="icsForm">
+          <textarea id="icsText" rows="5" placeholder="Paste .ics contents here…" style="width:100%"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <input type="file" id="icsFile" accept=".ics,.txt,text/calendar" style="flex:1;min-width:180px">
+            <button class="btn" id="icsSyncBtn" type="button">Sync server feed</button>
+            <button class="btn primary" type="submit">Import</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Memory -->
     <div class="view" id="view-memory">
       <h1>My Memory</h1>
@@ -155,14 +180,60 @@
       <button class="btn primary" id="reportBtn" type="button">Generate weekly review</button>
       <div class="card" style="margin-top:14px"><div id="reportOut"><p class="muted">No report generated yet.</p></div></div>
     </div>
+
+    <!-- Automations -->
+    <div class="view" id="view-automations">
+      <h1>Automations</h1>
+      <p class="muted">The proactive layer: morning plans, overdue scans, weekly reviews — they run by themselves (server worker) or when you tap Run now.</p>
+      <div class="card"><div id="automationList"><p class="muted">Loading…</p></div></div>
+    </div>
+
+    <!-- Settings -->
+    <div class="view" id="view-settings">
+      <h1>Settings</h1>
+      <div class="card">
+        <h2>System status</h2>
+        <div id="settingsStatus"><p class="muted">Loading…</p></div>
+      </div>
+      <div class="card">
+        <h2>Access key</h2>
+        <p class="muted">If the server has <code>FOUNDER_API_KEY</code> set, paste it here (stored only in this browser). Leave empty on a trusted private network.</p>
+        <form class="inline-form" id="keyForm">
+          <input id="apiKeyInput" type="password" placeholder="API key (optional)">
+          <button class="btn primary" type="submit">Save key</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Routine</h2>
+        <form class="inline-form" id="prefsForm">
+          <input id="prefName" placeholder="Your name">
+          <label class="muted">Work<br><input id="prefStart" type="time" value="09:00"></label>
+          <label class="muted">to<br><input id="prefEnd" type="time" value="21:00"></label>
+          <label class="muted">Lunch (min)<br><input id="prefLunch" type="number" min="0" max="120" value="45" style="width:76px"></label>
+          <button class="btn primary" type="submit">Save routine</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Notifications &amp; data</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="notifyTestBtn" type="button">Send test notification</button>
+          <button class="btn" id="exportBtn" type="button">Export all data (JSON)</button>
+          <button class="btn" id="backupBtn" type="button">Download DB backup</button>
+          <label class="btn" for="importFile" style="cursor:pointer">Import JSON…</label>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+        <p class="muted" style="margin-top:10px">Telegram &amp; webhook channels are configured on the server (<code>TELEGRAM_BOT_TOKEN</code>, <code>NOTIFY_WEBHOOK_URL</code> in <code>.env</code>). Export is your portable backup — import restores it.</p>
+      </div>
+    </div>
   </section>
 </main>
 
 <nav class="bottomnav" id="bottomNav">
   <button data-view="home" class="active">Home</button>
-  <button data-view="assistant">Assistant</button>
+  <button data-view="assistant">Assist</button>
   <button data-view="tasks">Tasks</button>
   <button data-view="goals">Goals</button>
+  <button data-view="calendar">Plan</button>
   <button data-view="memory">Memory</button>
 </nav>
 

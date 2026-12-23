@@ -1,0 +1,53 @@
+services:
+  backend:
+    build: .
+    container_name: founder-os
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Inside compose, Ollama is reachable at the service name.
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434}
+      WORKER_ENABLED: "1"
+    ports:
+      - "8000:8000"
+    volumes:
+      - founder_data:/data
+    depends_on:
+      - ollama
+
+  # Local model server. First start pulls nothing automatically:
+  #   docker compose exec ollama ollama pull qwen3:4b
+  #   docker compose exec ollama ollama pull bge-m3
+  ollama:
+    image: ollama/ollama:latest
+    container_name: founder-os-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  # Optional public HTTPS terminator:  docker compose --profile tls up -d
+  # Point your DNS A record at this host and set SITE_ADDRESS in .env.
+  caddy:
+    image: caddy:2-alpine
+    container_name: founder-os-caddy
+    restart: unless-stopped
+    profiles: ["tls"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+
+volumes:
+  founder_data:
+  ollama_data:
+  caddy_data:
+  caddy_config:

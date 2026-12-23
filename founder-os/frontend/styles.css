@@ -96,6 +96,15 @@ h2{font-size:16px;margin:0 0 10px}
 .mem:last-child{border-bottom:0}
 .mem .cat{font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
 
+/* calendar / automations / settings */
+.cal-day{margin-bottom:14px}
+.cal-day h3{margin:0 0 6px;font-size:13px;color:var(--accent2);text-transform:uppercase;letter-spacing:.05em}
+.cal-time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}
+.block.busy{border-left:3px solid var(--warn);opacity:.85}
+.switch{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+textarea{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,monospace;width:100%}
+textarea:focus{outline:2px solid var(--accent2)}
+
 /* bottom nav (mobile) */
 .bottomnav{display:none}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);

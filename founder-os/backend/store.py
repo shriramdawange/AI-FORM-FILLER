@@ -29,6 +29,8 @@ TABLES = {
     "jobs": "fos_jobs",
     "logs": "fos_action_logs",
     "messages": "fos_messages",
+    "calendar": "fos_calendar_events",
+    "automations": "fos_automation_rules",
 }
 # Column whitelist per table for Supabase; anything else is folded into `data`.
 COLUMNS = {
@@ -44,6 +46,10 @@ COLUMNS = {
     "fos_jobs": {"id", "kind", "payload", "status", "run_after", "created_at", "done_at"},
     "fos_action_logs": {"id", "tool", "input", "output", "created_at"},
     "fos_messages": {"id", "role", "content", "actions", "created_at"},
+    "fos_calendar_events": {"id", "uid", "title", "starts_at", "ends_at", "location", "data",
+                            "created_at", "updated_at"},
+    "fos_automation_rules": {"id", "name", "kind", "schedule", "enabled", "data",
+                             "created_at", "updated_at"},
 }
 
 
@@ -145,6 +151,24 @@ class LocalStore:
 
     def log(self, tool: str, inp: dict, out: dict) -> None:
         self.put("logs", {"id": new_id(), "tool": tool, "input": inp, "output": out})
+
+    def export_chunks(self) -> list[dict]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT memory_id, chunk_text, embedding, model FROM chunks"
+            ).fetchall()
+        return [{"memory_id": m, "chunk_text": t, "embedding": json.loads(e), "model": md}
+                for m, t, e, md in rows]
+
+    def replace_chunks(self, memory_id: str, chunks: list[dict]) -> None:
+        with self._lock:
+            self._conn.execute("DELETE FROM chunks WHERE memory_id=?", (memory_id,))
+            for c in chunks:
+                self._conn.execute(
+                    "INSERT INTO chunks VALUES (?,?,?,?,?)",
+                    (memory_id, c["chunk_text"], json.dumps(c["embedding"]), c.get("model", "bge-m3"), now_iso()),
+                )
+            self._conn.commit()
 
 
 class SupabaseStore:
@@ -261,6 +285,32 @@ class SupabaseStore:
             self.put("logs", {"id": new_id(), "tool": tool, "input": inp, "output": out})
         except Exception:
             pass
+
+    def export_chunks(self) -> list[dict]:
+        try:
+            rows = self._req("GET", "fos_memory_chunks?select=memory_id,chunk_text,embedding,embedding_model&limit=5000").json()
+        except Exception:
+            return []
+        out = []
+        for r in rows:
+            emb = r.get("embedding")
+            if isinstance(emb, str):
+                try:
+                    emb = [float(x) for x in emb.strip("[]").split(",") if x]
+                except ValueError:
+                    emb = []
+            out.append({"memory_id": r["memory_id"], "chunk_text": r["chunk_text"],
+                        "embedding": emb or [], "model": r.get("embedding_model", "bge-m3")})
+        return out
+
+    def replace_chunks(self, memory_id: str, chunks: list[dict]) -> None:
+        try:
+            self._req("DELETE", f"fos_memory_chunks?memory_id=eq.{memory_id}")
+        except Exception:
+            pass
+        for c in chunks:
+            if c.get("embedding"):
+                self.add_chunk(memory_id, c["chunk_text"], c["embedding"], c.get("model", "bge-m3"))
 
 
 def make_store() -> LocalStore | SupabaseStore:
